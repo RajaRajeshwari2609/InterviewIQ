@@ -1,110 +1,248 @@
-# InterviewIQ — AI-Powered Personalized Interview Preparation Platform
+# InterviewIQ 🎯
+### AI-Powered Interview Preparation Platform
 
-**Practice. Improve. Get Hired.**
+**Practice smarter. Prepare better. Interview with confidence.**
 
-InterviewIQ is a full-stack SaaS interview preparation platform built for students, fresh graduates, and job seekers. Users upload their resume, run AI skill & quality audits, practice text or voice mock interviews tailored to their background and target role, receive 7-dimension rubric evaluations, and follow a personalized improvement roadmap backed by real performance analytics.
-
----
-
-## Tech Stack
-
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, React Router, Lucide React, Recharts
-- **Backend**: Python 3.12, FastAPI, Pydantic v2, SQLAlchemy ORM, Alembic
-- **Database**: MySQL 8.0 (`pymysql` + `cryptography`)
-- **Resume Parsing**: PyMuPDF (`fitz`), `pdfplumber`, `python-docx`
-- **Voice**: Browser `SpeechRecognition` + `SpeechSynthesis` with automatic text fallback
-- **AI Service Layer**: Configurable provider abstraction (`openai`, `gemini`, or `openai_compatible`) via environment variables
+[🌐 Live Demo](https://interviewiq-l21h.netlify.app/) · [💻 GitHub Repository](https://github.com/RajaRajeshwari2609/InterviewIQ)
 
 ---
 
-## Project Structure
+## 📌 About the Project
+
+InterviewIQ is an AI-powered interview preparation platform designed to help students and job seekers prepare for technical interviews.
+
+Users can upload their resumes, receive AI-powered resume feedback, practice interviews based on their target role, and understand their performance through detailed evaluations.
+
+The platform uses Google's Gemini AI to generate interview questions, evaluate answers, identify improvement areas, and provide personalized learning recommendations.
+
+## ✨ Key Features
+
+### 1. AI Resume Analysis
+- Upload your resume for AI-powered analysis.
+- Identify technical skills and qualifications.
+- Receive a resume score and detailed feedback.
+- Discover missing skills and improvement opportunities.
+
+### 2. AI-Powered Mock Interviews
+- Practice interviews based on your target job role.
+- Choose interview difficulty levels.
+- Answer questions through typed or voice-based interaction.
+- Receive dynamically generated interview questions.
+
+### 3. Answer Evaluation
+- AI-powered answer assessment.
+- Technical and communication performance evaluation.
+- Identify strengths and weaknesses.
+- Receive suggestions for better answers.
+
+### 4. Personalized Improvement Roadmap
+- Identify areas that need improvement.
+- Get personalized learning recommendations.
+- Follow suggested topics to improve interview readiness.
+
+### 5. Performance Analytics
+- Track interview performance.
+- View previous interview attempts.
+- Analyze scores and progress.
+- Understand areas that require more practice.
+
+### 6. User Authentication
+- User registration and login.
+- Protected dashboard.
+- Individual interview history and performance data.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| Database | MySQL |
+| AI Integration | Google Gemini API |
+| Authentication | JWT |
+| Database Migrations | Alembic |
+| Version Control | Git, GitHub |
+| Frontend Deployment | Netlify |
+
+## 🏗️ System Architecture
 
 ```text
-InterviewIQ/
-├── frontend/
-│   └── src/
-│       ├── components/   # Reusable UI, charts, logo, protected route
-│       ├── context/      # AuthContext, ThemeContext
-│       ├── hooks/        # useVoiceInterview (SpeechRecognition + SpeechSynthesis)
-│       ├── layouts/      # Responsive DashboardLayout with collapsible sidebar
-│       ├── pages/        # Landing, Auth, Dashboard, Resume, Setup, Room, Results, History, Analytics, Roadmap, Settings
-│       ├── services/     # Modular REST API client & domain services
-│       └── types/        # TypeScript domain contracts
-├── backend/
-│   ├── app/
-│   │   ├── ai/           # Provider abstraction, sanitizer, 6 AI services
-│   │   ├── api/          # REST routers (auth, users, resumes, interviews, analytics, improvement)
-│   │   ├── core/         # Config, database, JWT/bcrypt security, dependencies, rate limiter
-│   │   ├── models/       # SQLAlchemy relational models
-│   │   ├── schemas/      # Pydantic request/response & AI JSON schemas
-│   │   └── services/     # PDF/DOCX resume text extraction
-│   ├── migrations/       # Alembic migrations
-│   ├── tests/            # Pytest suite
-│   └── requirements.txt
-├── .env.example
-└── .gitignore
+             USER
+               |
+               v
+       React + TypeScript
+          (Frontend)
+               |
+               v
+          FastAPI
+          (Backend)
+               |
+       +-------+-------+
+       |               |
+       v               v
+    MySQL         Gemini AI API
+   Database       AI Processing
+       |               |
+       +-------+-------+
+               |
+               v
+       Evaluation & Feedback
+               |
+               v
+        User Dashboard
 ```
 
----
+## ⚙️ Getting Started
 
-## Local Setup
+Follow these instructions to run InterviewIQ locally.
 
-### 1. Environment Variables
-Copy `.env.example` to `.env` in the repository root and update values:
+### Prerequisites
+
+- Python
+- Node.js and npm
+- MySQL Server
+- Google Gemini API key
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-cp .env.example .env
+git clone https://github.com/RajaRajeshwari2609/InterviewIQ.git
+cd InterviewIQ
 ```
 
-Configure:
-- `DATABASE_URL` (e.g. `mysql+pymysql://root:your_password@localhost:3306/interviewiq`)
-- `JWT_SECRET_KEY` (use a long random secret)
-- `AI_PROVIDER` (`openai`, `gemini`, or `openai_compatible`)
-- `AI_MODEL` (e.g. `gpt-4o-mini` or `gemini-2.0-flash`)
-- `AI_API_KEY` (your provider API key; never commit `.env`)
+### 2. Backend Setup
 
-### 2. Create MySQL Database & Run Migrations
-Create the `interviewiq` database in MySQL 8.0:
+```bash
+cd backend
 
-```sql
-CREATE DATABASE IF NOT EXISTS interviewiq CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+python -m venv .venv
 ```
 
-Then run Alembic migrations from `backend/`:
+Activate the virtual environment on Windows:
 
 ```powershell
-cd backend
-.\.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure your environment variables using the root `.env.example` file. Set your MySQL database connection, JWT secret, and Gemini API configuration.
+
+Run database migrations:
+
+```bash
 alembic upgrade head
 ```
 
-### 3. Run the Backend API
-```powershell
-cd backend
-.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
-```
-API docs are available at `http://localhost:8000/docs`.
+Start the backend:
 
-### 4. Run the Frontend App
-```powershell
+```bash
+uvicorn app.main:app --reload --port 8001
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8001
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8001/docs
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
+```
+
+Create a frontend `.env` file with:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8001/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
-Open `http://localhost:5173`.
+
+Open the local URL displayed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+**Important:** Never upload your actual `.env` files, API keys, database passwords, or JWT secrets to GitHub.
+
+## 📂 Project Structure
+
+```text
+InterviewIQ/
+│
+├── backend/
+│   ├── app/
+│   │   ├── ai/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   └── services/
+│   ├── migrations/
+│   ├── tests/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── types/
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 🚀 Deployment
+
+- **Frontend:** Hosted on Netlify.
+- **Backend:** Available for local execution.
+- **Database:** MySQL local development setup.
+
+The live demo currently showcases the deployed frontend. Backend-dependent features require the backend and database to be running.
+
+## 🎯 Project Objective
+
+The main objective of InterviewIQ is to make interview preparation more accessible and personalized by combining artificial intelligence with practical interview practice.
+
+Instead of simply practicing questions, users can understand their strengths, identify knowledge gaps, and continuously improve their interview performance.
+
+## 👩‍💻 Developed By
+
+**Rajarajeshwari Nimmanagoti**
+
+B.Tech – Computer Science and Engineering
+
+[GitHub](https://github.com/RajaRajeshwari2609)
 
 ---
 
-## Running Tests
-
-### Backend Tests
-```powershell
-cd backend
-.\.venv\Scripts\pytest.exe -v
-```
-
-### Frontend Build Check
-```powershell
-cd frontend
-npm run build
-```
+⭐ If you find this project interesting, consider giving the repository a star!
